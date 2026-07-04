@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="icon" href="img/logo.svg">
+    <link rel="stylesheet" href="css/output.css">
+</head>
+<style>
+    .list , .hed{
+
+        width: 400px;
+        margin: 20px auto;
+        background: #d33434;
+    }
+
+    .green{
+
+        background: #00830b;
+    }
+    .red{
+
+        background-color: #4400ff;
+    }
+</style>
+
+<body class="bg-black text-white">
+    <div class=" text-center">
+
+        <div class="mt-2 ">
+            <input type="text" placeholder=" expense projoduct" class="name bg-amber-800 border">
+            <input type="text" placeholder="expense amount" class="amount bg-amber-800  border">
+            <button type="submit" class="border btn">save</button>
+        </div>
+        <div class="hed  flex justify-center flex-col ">
+
+
+            <div class="flex  row border justify-between ">
+                <div class="border w-full name">Expense</div>
+                <div class="border w-full amo">Amount</div>
+            </div>
+
+            <div class="list">
+
+                <div class="flex  row border justify-between ">
+                    <span><input type="checkbox" name="" onchange="ch()" class="ck"></span>
+                    <div class="border w-full name">rrrrrr</div>
+                    <div class="border w-full amo">gggggggg</div>
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+    <script>
+
+        console.log("rerer")
+
+        var nam = document.querySelector(".name");
+        var amo = document.querySelector(".amount");
+        var btn = document.querySelector(".btn");
+        let ck = document.querySelector(".ck");
+
+        let expense_arr = JSON.parse(localStorage.getItem("arr")) || [];
+
+        btn.onclick = function () {
+
+            if (nam.value == "" || amo.value == "") return;
+
+            expense_arr.push({
+                name: nam.value,
+                amount: amo.value,
+                checked: false
+            });
+
+            localStorage.setItem("arr", JSON.stringify(expense_arr));
+            nam.value = "";
+            amo.value = "";
+
+            showdata();
+
+        }
+
+        function showdata() {
+
+            let list = document.querySelector(".list");
+
+            list.innerHTML = "";
+
+            expense_arr.forEach((item, index) => {
+
+                list.innerHTML += `
+            
+            
+            
+           <div class="flex  row border justify-between ">
+                <span><input type="checkbox" name="" ${item.checked ? "checked" : ""}  onchange="ch(${index})"   class="ck"></span>
+            <div class="border w-full name  ${item.checked ? "green" : "red"}">${item.name}</div> <div class="border w-full amo ${item.checked ? "green" : "red"} ">${item.amount}</div>
+           </div>
+            
+            
+            
+            `
+
+            });
+
+
+
+
+
+        }
+
+        function ch(index) {
+            expense_arr[index].checked = !expense_arr[index].checked;
+            localStorage.setItem("arr", JSON.stringify(expense_arr));
+showdata();
+        }
+
+        showdata();
+
+    </script>
+</body>
+
+</html>
